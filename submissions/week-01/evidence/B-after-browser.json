@@ -1,0 +1,20 @@
+{
+  "name": "B-after",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8000/api/status",
+      "method": "GET",
+      "status": 200,
+      "origin": "http://127.0.0.1:5173",
+      "allowOrigin": "http://127.0.0.1:5173",
+      "body": "{\"service\":\"groundops-api\",\"status\":\"available\",\"message\":\"The browser reached the FastAPI endpoint.\",\"version\":\"0.1.0\"}"
+    }
+  ],
+  "console": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+  ],
+  "pageFacts": "Browser origin | http://127.0.0.1:5173 | Configured API base URL | http://127.0.0.1:8000",
+  "ui": "Response received |  | Service: groundops-api |  | Status: available |  | The browser reached the FastAPI endpoint. |  | API version: 0.1.0"
+}

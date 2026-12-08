@@ -1,0 +1,20 @@
+{
+  "name": "C-before",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8000/api/status",
+      "method": "GET",
+      "failure": "net::ERR_FAILED",
+      "origin": null
+    }
+  ],
+  "console": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+    "error: Access to fetch at 'http://127.0.0.1:8000/api/status' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "pageFacts": "Browser origin | http://127.0.0.1:5173 | Configured API base URL | http://127.0.0.1:8000",
+  "ui": "Request failed |  | Failed to fetch |  | This message is a symptom, not a root cause. Open browser DevTools → Network and Console, then compare the request with a direct API check."
+}

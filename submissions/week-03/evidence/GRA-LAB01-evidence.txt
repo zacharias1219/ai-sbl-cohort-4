@@ -1,0 +1,352 @@
+
+#### block 1
+$ if [ -n "${GIT_DIR+x}${GIT_WORK_TREE+x}${GIT_COMMON_DIR+x}${GIT_INDEX_FILE+x}${GIT_OBJECT_DIRECTORY+x}${GIT_ALTERNATE_OBJECT_DIRECTORIES+x}${GIT_CONFIG_COUNT+x}${GIT_CONFIG_PARAMETERS+x}" ]; then
+$   printf 'STOP: inherited Git context settings exist; get setup support before continuing.\n'
+$ else
+$   printf 'Git context is clear.\n'
+$ fi
+Git context is clear.
+[exit 0]
+
+#### block 2
+$ git --version
+$ bash --version
+$ SOURCE_APP=/home/claude/labhome/week2-gitcore-app-lab/starter-app
+git version 2.43.0
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+[exit 0]
+
+#### block 3
+$ printf 'Source: %s\n' "$SOURCE_APP"
+$ test -f "$SOURCE_APP/.gitignore" && test -f "$SOURCE_APP/frontend/src/App.jsx" && test -f "$SOURCE_APP/backend/main.py" && echo "Course app paths found"
+$ ls -a "$SOURCE_APP"
+Source: /home/claude/labhome/week2-gitcore-app-lab/starter-app
+Course app paths found
+.
+..
+.git
+.gitignore
+README.md
+backend
+frontend
+[exit 0]
+
+#### block 4
+$ git -C "$SOURCE_APP" status --short
+$ git -C "$SOURCE_APP" symbolic-ref --short HEAD
+$ git -C "$SOURCE_APP" log -2 --oneline
+$ git -C "$SOURCE_APP" remote -v
+$ git -C "$SOURCE_APP" branch --list feature/health-contract
+main
+d9f57c3 Record Week 2 object-model experiment
+dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 5
+$ LAB_ROOT="$HOME/week3-gitgraph-lab1"
+$ MERGE_DIR="$HOME/week3-lab1-merge-case"
+$ REBASE_DIR="$HOME/week3-lab1-rebase-case"
+$ printf '%s\n' "$LAB_ROOT" "$MERGE_DIR" "$REBASE_DIR"
+/home/claude/labhome/week3-gitgraph-lab1
+/home/claude/labhome/week3-lab1-merge-case
+/home/claude/labhome/week3-lab1-rebase-case
+[exit 0]
+
+#### block 6
+$ if [ -e "$LAB_ROOT" ] || [ -e "$MERGE_DIR" ] || [ -e "$REBASE_DIR" ]; then
+$   echo "STOP: a destination exists; preserve it and use the resume instructions"
+$ else
+$   echo "All three destinations are available"
+$ fi
+All three destinations are available
+[exit 0]
+
+#### block 7
+$ cp -R "$SOURCE_APP" "$LAB_ROOT"
+[exit 0]
+
+#### block 8
+$ cd "$LAB_ROOT"
+$ pwd
+$ ls -a
+/home/claude/labhome/week3-gitgraph-lab1
+.
+..
+.git
+.gitignore
+README.md
+backend
+frontend
+[exit 0]
+
+#### block 9
+$ git rev-parse --show-toplevel
+$ git status --short
+$ git symbolic-ref --short HEAD
+$ git log -2 --oneline
+/home/claude/labhome/week3-gitgraph-lab1
+main
+d9f57c3 Record Week 2 object-model experiment
+dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 15
+$ git config --local user.name "GitGraph Learner"
+$ git config --local user.email "gitgraph-learner@example.invalid"
+$ git rev-parse HEAD
+$ git rev-parse 'HEAD^{tree}'
+$ git show -s --format='commit=%H%nparents=%P%nsubject=%s' HEAD
+$ git status --short --branch
+d9f57c3ae37d9ccc4476b47170cf7478fa1b9a13
+287fdf6ec51f1ddeb256d65b728c969a60f3efbe
+commit=d9f57c3ae37d9ccc4476b47170cf7478fa1b9a13
+parents=dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+subject=Record Week 2 object-model experiment
+## main
+[exit 0]
+
+#### block 16
+$ git switch -c feature/health-contract
+$ mkdir -p docs
+Switched to a new branch 'feature/health-contract'
+[exit 0]
+
+#### block 17
+$ if [ -e docs/health-contract.md ]; then
+$   echo "STOP: preserve the existing health-contract document"
+$ else
+$   echo "Ready to create the new document"
+$ fi
+Ready to create the new document
+[exit 0]
+
+#### block 18
+$ cat > docs/health-contract.md <<'DOC'
+$ # Health contract (design note)
+$ 
+$ - Liveness indicates whether the API process should continue running.
+$ - Readiness indicates whether the API is prepared to receive traffic.
+$ - A successful HTTP response is evidence for one request, not a complete production health proof.
+$ DOC
+[exit 0]
+
+#### block 19
+$ cat docs/health-contract.md
+$ git add -- docs/health-contract.md
+$ git diff --cached --stat
+$ git diff --cached --check
+# Health contract (design note)
+
+- Liveness indicates whether the API process should continue running.
+- Readiness indicates whether the API is prepared to receive traffic.
+- A successful HTTP response is evidence for one request, not a complete production health proof.
+ docs/health-contract.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+[exit 0]
+
+#### block 20
+$ git commit -m "docs: define the API health contract"
+[feature/health-contract 18fe5c6] docs: define the API health contract
+ 1 file changed, 5 insertions(+)
+ create mode 100644 docs/health-contract.md
+[exit 0]
+
+#### block 21
+$ git switch main
+Switched to branch 'main'
+[exit 0]
+
+#### block 22
+$ cat >> README.md <<'DOC'
+$ 
+$ ## Release validation
+$ 
+$ Before packaging, verify the frontend build, API tests, and one browser-to-API request.
+$ DOC
+[exit 0]
+
+#### block 23
+$ git diff -- README.md
+$ git add -- README.md
+$ git diff --cached --check
+diff --git a/README.md b/README.md
+index 64be2cf..9deee1b 100644
+--- a/README.md
++++ b/README.md
+@@ -36,3 +36,7 @@ The first-time commands are for this unlocked draft. If an approved locked cours
+ - FastAPI interactive docs: `http://127.0.0.1:8000/docs`
+ 
+ Week 2 object-model experiment completed.
++
++## Release validation
++
++Before packaging, verify the frontend build, API tests, and one browser-to-API request.
+[exit 0]
+
+#### block 24
+$ git commit -m "docs: record release validation checks"
+[main e919a4b] docs: record release validation checks
+ 1 file changed, 4 insertions(+)
+[exit 0]
+
+#### block 25
+$ git --no-pager log --graph --oneline --decorate --all
+$ git merge-base main feature/health-contract
+$ git rev-list --left-right --count main...feature/health-contract
+$ git status --short --branch
+* 18fe5c6 (feature/health-contract) docs: define the API health contract
+| * e919a4b (HEAD -> main) docs: record release validation checks
+|/  
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+d9f57c3ae37d9ccc4476b47170cf7478fa1b9a13
+1	1
+## main
+[exit 0]
+
+#### block 26
+$ git clone --no-hardlinks "$LAB_ROOT" "$MERGE_DIR"
+$ cd "$MERGE_DIR"
+$ pwd
+Cloning into '/home/claude/labhome/week3-lab1-merge-case'...
+done.
+/home/claude/labhome/week3-lab1-merge-case
+[exit 0]
+
+#### block 27
+$ git config --local user.name "GitGraph Learner"
+$ git config --local user.email "gitgraph-learner@example.invalid"
+$ git status --short --branch
+$ git branch -a
+$ git remote -v
+## main...origin/main
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature/health-contract
+  remotes/origin/main
+origin	/home/claude/labhome/week3-gitgraph-lab1 (fetch)
+origin	/home/claude/labhome/week3-gitgraph-lab1 (push)
+[exit 0]
+
+#### block 28
+$ git merge --no-edit origin/feature/health-contract
+Merge made by the 'ort' strategy.
+ docs/health-contract.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+ create mode 100644 docs/health-contract.md
+[exit 0]
+
+#### block 29
+$ git status --short --branch
+$ git --no-pager log --graph --oneline --decorate --all
+$ git show -s --format='merge_commit=%H%nparents=%P%nsubject=%s' HEAD
+$ git rev-parse 'main^{tree}'
+## main...origin/main [ahead 2]
+*   6adcc5d (HEAD -> main) Merge remote-tracking branch 'origin/feature/health-contract'
+|\  
+| * 18fe5c6 (origin/feature/health-contract) docs: define the API health contract
+* | e919a4b (origin/main, origin/HEAD) docs: record release validation checks
+|/  
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+merge_commit=6adcc5dab2f85f6812801aaab0824897bd63bce4
+parents=e919a4bead38bcb3f7e85e0edf97cfc2fcd4ad69 18fe5c6ff70188002b35a9427992f2c4f590b811
+subject=Merge remote-tracking branch 'origin/feature/health-contract'
+c3759636bca604e85337ff502c517bc6bd7e07ba
+[exit 0]
+
+#### block 30
+$ cd "$LAB_ROOT"
+$ pwd
+$ git status --short --branch
+$ git rev-list --left-right --count main...feature/health-contract
+/home/claude/labhome/week3-gitgraph-lab1
+## main
+1	1
+[exit 0]
+
+#### block 31
+$ git clone --no-hardlinks "$LAB_ROOT" "$REBASE_DIR"
+$ cd "$REBASE_DIR"
+$ pwd
+$ git config --local user.name "GitGraph Learner"
+$ git config --local user.email "gitgraph-learner@example.invalid"
+Cloning into '/home/claude/labhome/week3-lab1-rebase-case'...
+done.
+/home/claude/labhome/week3-lab1-rebase-case
+[exit 0]
+
+#### block 32
+$ git switch -c feature/health-contract --track origin/feature/health-contract
+$ git rev-parse HEAD
+Switched to a new branch 'feature/health-contract'
+branch 'feature/health-contract' set up to track 'origin/feature/health-contract'.
+18fe5c6ff70188002b35a9427992f2c4f590b811
+[exit 0]
+
+#### block 33
+$ git rebase main
+$ git rev-parse HEAD
+$ git --no-pager log --graph --oneline --decorate --all
+Rebasing (1/1)                                                                                Successfully rebased and updated refs/heads/feature/health-contract.
+fb27edd51c85bcd902a87ccf8efda9f5347b71eb
+* fb27edd (HEAD -> feature/health-contract) docs: define the API health contract
+* e919a4b (origin/main, origin/HEAD, main) docs: record release validation checks
+| * 18fe5c6 (origin/feature/health-contract) docs: define the API health contract
+|/  
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 34
+$ git switch main
+$ git merge --ff-only feature/health-contract
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+Updating e919a4b..fb27edd
+Fast-forward
+ docs/health-contract.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+ create mode 100644 docs/health-contract.md
+[exit 0]
+
+#### block 35
+$ git --no-pager log --graph --oneline --decorate --all
+$ git show -s --format='tip=%H%nparents=%P%nsubject=%s' HEAD
+$ git rev-parse 'main^{tree}'
+$ git status --short --branch
+* fb27edd (HEAD -> main, feature/health-contract) docs: define the API health contract
+* e919a4b (origin/main, origin/HEAD) docs: record release validation checks
+| * 18fe5c6 (origin/feature/health-contract) docs: define the API health contract
+|/  
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+tip=fb27edd51c85bcd902a87ccf8efda9f5347b71eb
+parents=e919a4bead38bcb3f7e85e0edf97cfc2fcd4ad69
+subject=docs: define the API health contract
+c3759636bca604e85337ff502c517bc6bd7e07ba
+## main...origin/main [ahead 1]
+[exit 0]
+
+#### block 36
+$ cd "$LAB_ROOT"
+$ MERGE_TREE=$(git -C "$MERGE_DIR" rev-parse 'main^{tree}')
+$ REBASE_TREE=$(git -C "$REBASE_DIR" rev-parse 'main^{tree}')
+$ printf 'Merge tree:  %s\nRebase tree: %s\n' "$MERGE_TREE" "$REBASE_TREE"
+Merge tree:  c3759636bca604e85337ff502c517bc6bd7e07ba
+Rebase tree: c3759636bca604e85337ff502c517bc6bd7e07ba
+[exit 0]
+
+#### block 37
+$ if [ -n "$MERGE_TREE" ] && [ -n "$REBASE_TREE" ] && [ "$MERGE_TREE" = "$REBASE_TREE" ]; then
+$   echo "PASS: final tree IDs match"
+$ else
+$   echo "STOP: missing or different trees; inspect both results"
+$ fi
+PASS: final tree IDs match
+[exit 0]

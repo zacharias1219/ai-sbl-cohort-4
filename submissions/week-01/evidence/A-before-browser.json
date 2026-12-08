@@ -1,0 +1,19 @@
+{
+  "name": "A-before",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8001/api/status",
+      "method": "GET",
+      "failure": "net::ERR_CONNECTION_REFUSED",
+      "origin": null
+    }
+  ],
+  "console": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "pageFacts": "Browser origin | http://127.0.0.1:5173 | Configured API base URL | http://127.0.0.1:8001",
+  "ui": "Request failed |  | Failed to fetch |  | This message is a symptom, not a root cause. Open browser DevTools → Network and Console, then compare the request with a direct API check."
+}

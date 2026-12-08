@@ -1,0 +1,159 @@
+
+#### block 1
+$ git --version
+$ bash --version
+git version 2.43.0
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+[exit 0]
+
+#### block 2
+$ if [ -n "${GIT_DIR+x}${GIT_WORK_TREE+x}${GIT_COMMON_DIR+x}${GIT_INDEX_FILE+x}${GIT_OBJECT_DIRECTORY+x}${GIT_ALTERNATE_OBJECT_DIRECTORIES+x}${GIT_CONFIG_COUNT+x}${GIT_CONFIG_PARAMETERS+x}" ]; then
+$   printf 'STOP: inherited Git context settings exist; get setup support before continuing.\n'
+$ else
+$   printf 'Git context is clear.\n'
+$ fi
+STOP: inherited Git context settings exist; get setup support before continuing.
+[exit 0]
+
+#### block 3
+$ if [ -e "$HOME/week2-gitcore-objects-lab" ]; then
+$   printf 'STOP: preserve the existing lab folder; do not overwrite it.\n'
+$ else
+$   printf 'Lab destination is available.\n'
+$ fi
+Lab destination is available.
+[exit 0]
+
+#### block 4
+$ mkdir "$HOME/week2-gitcore-objects-lab" && cd "$HOME/week2-gitcore-objects-lab"
+$ pwd
+/home/claude/labhome/week2-gitcore-objects-lab
+[exit 0]
+
+#### block 5
+$ git init --initial-branch=main
+Initialized empty Git repository in /home/claude/labhome/week2-gitcore-objects-lab/.git/
+[exit 0]
+
+#### block 6
+$ git rev-parse --show-toplevel
+$ git rev-parse --is-inside-work-tree
+$ git rev-parse --show-object-format
+$ git status --short
+/home/claude/labhome/week2-gitcore-objects-lab
+true
+sha1
+[exit 0]
+
+#### block 7
+$ printf 'same payload\n' > file-a.txt
+$ cat file-a.txt
+same payload
+[exit 0]
+
+#### block 8
+$ oid_unstored=$(git hash-object file-a.txt)
+$ printf 'Calculated ID: %s\n' "$oid_unstored"
+Calculated ID: 456b53e0c2d9172663b15d570957c75b469213b6
+[exit 0]
+
+#### block 9
+$ if git cat-file -e "$oid_unstored"; then
+$   printf 'STOP: the object already exists; this is not the intended fresh state.\n'
+$ else
+$   printf 'Expected in this fresh repository: the object is not retrievable yet.\n'
+$ fi
+Expected in this fresh repository: the object is not retrievable yet.
+[exit 0]
+
+#### block 10
+$ oid_a=$(git hash-object -w file-a.txt)
+$ printf 'Stored object ID: %s\n' "$oid_a"
+Stored object ID: 456b53e0c2d9172663b15d570957c75b469213b6
+[exit 0]
+
+#### block 11
+$ git cat-file -t "$oid_a"
+$ git cat-file -s "$oid_a"
+$ git cat-file -p "$oid_a"
+blob
+13
+same payload
+[exit 0]
+
+#### block 12
+$ git cat-file -e "$oid_a"
+$ git status --short
+?? file-a.txt
+[exit 0]
+
+#### block 13
+$ cp file-a.txt file-b.txt
+$ cmp file-a.txt file-b.txt
+[exit 0]
+
+#### block 14
+$ oid_b=$(git hash-object -w file-b.txt)
+$ printf 'A: %s\nB: %s\n' "$oid_a" "$oid_b"
+$ if [ "$oid_a" = "$oid_b" ]; then
+$   printf 'PASS: identical bytes produced the same blob ID here.\n'
+$ else
+$   printf 'STOP: IDs differ; inspect bytes, object format and configured filters.\n'
+$ fi
+A: 456b53e0c2d9172663b15d570957c75b469213b6
+B: 456b53e0c2d9172663b15d570957c75b469213b6
+PASS: identical bytes produced the same blob ID here.
+[exit 0]
+
+#### block 15
+$ printf 'same payload!\n' > file-b.txt
+$ cat file-b.txt
+same payload!
+[exit 0]
+
+#### block 16
+$ oid_c=$(git hash-object file-b.txt)
+$ printf 'Original: %s\nChanged:  %s\n' "$oid_a" "$oid_c"
+$ if [ "$oid_a" != "$oid_c" ]; then
+$   printf 'PASS: the changed payload has a different ID in this experiment.\n'
+$ else
+$   printf 'STOP: unexpected match; inspect the file and command before interpreting it.\n'
+$ fi
+Original: 456b53e0c2d9172663b15d570957c75b469213b6
+Changed:  4843b67c977465faefc82c2b322034084fd1ab9d
+PASS: the changed payload has a different ID in this experiment.
+[exit 0]
+
+#### block 17
+$ oid_c_stored=$(git hash-object -w file-b.txt)
+$ git cat-file -p "$oid_c_stored"
+same payload!
+[exit 0]
+
+#### block 18
+$ printf 'diagnosis payload not previously stored\n' > diagnosis.txt
+$ diagnosis_id=$(git hash-object diagnosis.txt)
+$ printf 'Diagnostic ID: %s\n' "$diagnosis_id"
+Diagnostic ID: 532035a025033c88dad47a40c34cb473ece60c92
+[exit 0]
+
+#### block 19
+$ if git cat-file -e "$diagnosis_id"; then
+$   printf 'STOP: this payload was already stored; preserve that result and inspect your attempt history.\n'
+$ else
+$   printf 'Missing-object result captured; proceed to the explicit write below.\n'
+$ fi
+Missing-object result captured; proceed to the explicit write below.
+[exit 0]
+
+#### block 20
+$ diagnosis_id=$(git hash-object -w diagnosis.txt)
+$ git cat-file -e "$diagnosis_id"
+$ git cat-file -p "$diagnosis_id"
+diagnosis payload not previously stored
+[exit 0]

@@ -1,0 +1,604 @@
+
+#### block 1
+$ if [ -n "${GIT_DIR+x}${GIT_WORK_TREE+x}${GIT_COMMON_DIR+x}${GIT_INDEX_FILE+x}${GIT_OBJECT_DIRECTORY+x}${GIT_ALTERNATE_OBJECT_DIRECTORIES+x}${GIT_CONFIG_COUNT+x}${GIT_CONFIG_PARAMETERS+x}" ]; then
+$   printf 'STOP: inherited Git context settings exist; get setup support before continuing.\n'
+$ else
+$   printf 'Git context is clear.\n'
+$ fi
+Git context is clear.
+[exit 0]
+
+#### block 2
+$ git --version
+$ SOURCE_APP=/home/claude/labhome/week2-gitcore-app-lab/starter-app
+git version 2.43.0
+[exit 0]
+
+#### block 3
+$ printf 'Source: %s\n' "$SOURCE_APP"
+$ test -f "$SOURCE_APP/.gitignore" && test -f "$SOURCE_APP/backend/main.py" && test -f "$SOURCE_APP/frontend/src/App.jsx" && echo "Course app paths found"
+$ ls -a "$SOURCE_APP"
+Source: /home/claude/labhome/week2-gitcore-app-lab/starter-app
+Course app paths found
+.
+..
+.git
+.gitignore
+README.md
+backend
+frontend
+[exit 0]
+
+#### block 4
+$ git -C "$SOURCE_APP" status --short
+$ git -C "$SOURCE_APP" symbolic-ref --short HEAD
+$ git -C "$SOURCE_APP" log -2 --oneline
+$ git -C "$SOURCE_APP" remote -v
+main
+d9f57c3 Record Week 2 object-model experiment
+dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 5
+$ LAB_ROOT="$HOME/week3-gitgraph-lab2"
+$ printf 'Lab root: %s\n' "$LAB_ROOT"
+$ if [ -e "$LAB_ROOT" ]; then
+$   echo "STOP: destination exists; preserve it and use the resume section"
+$ else
+$   echo "Destination is available"
+$ fi
+Lab root: /home/claude/labhome/week3-gitgraph-lab2
+Destination is available
+[exit 0]
+
+#### block 6
+$ mkdir "$LAB_ROOT"
+$ cp -R "$SOURCE_APP" "$LAB_ROOT/seed"
+[exit 0]
+
+#### block 7
+$ cd "$LAB_ROOT/seed"
+$ pwd
+$ ls -a
+/home/claude/labhome/week3-gitgraph-lab2/seed
+.
+..
+.git
+.gitignore
+README.md
+backend
+frontend
+[exit 0]
+
+#### block 8
+$ git rev-parse --show-toplevel
+$ git status --short
+$ git symbolic-ref --short HEAD
+$ git log -2 --oneline
+/home/claude/labhome/week3-gitgraph-lab2/seed
+main
+d9f57c3 Record Week 2 object-model experiment
+dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 11
+$ git config --local user.name "GitGraph Lab Seed"
+$ git config --local user.email "gitgraph-seed@example.invalid"
+$ printf '\n.DS_Store\n' >> .git/info/exclude
+$ cat .gitignore
+$ git status --short --untracked-files=all
+$ if [ -f .dockerignore ]; then cat .dockerignore; fi
+$ if [ -f compose.yaml ]; then cat compose.yaml; fi
+$ if [ -d k8s ]; then cat k8s/*.yaml; fi
+$ if [ -f .github/workflows/ci.yml ]; then cat .github/workflows/ci.yml; fi
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Local-only configuration
+.env.local
+.env.*.local
+
+# OS/editor noise
+.DS_Store
+.vscode/
+[exit 0]
+
+#### block 12
+$ if [ -e ops/release-status.txt ]; then
+$   echo "STOP: status file already exists; inspect the prior attempt"
+$ else
+$   echo "Ready for a new status record"
+$ fi
+Ready for a new status record
+[exit 0]
+
+#### block 13
+$ mkdir -p ops
+$ printf 'release_status=baseline\n' > ops/release-status.txt
+$ cat ops/release-status.txt
+release_status=baseline
+[exit 0]
+
+#### block 14
+$ git add -- .gitignore README.md backend frontend ops/release-status.txt
+$ if [ -f .dockerignore ]; then git add -- .dockerignore; fi
+$ if [ -f compose.yaml ]; then git add -- compose.yaml; fi
+$ if [ -d k8s ]; then git add -- k8s; fi
+$ if [ -f .github/workflows/ci.yml ]; then git add -- .github/workflows/ci.yml; fi
+$ git diff --cached --stat
+$ git diff --cached --check
+$ git status --short
+ ops/release-status.txt | 1 +
+ 1 file changed, 1 insertion(+)
+A  ops/release-status.txt
+[exit 0]
+
+#### block 15
+$ git commit -m "baseline: add app and release-status record"
+$ git branch -M main
+$ git status --short --branch
+[main 825c7a7] baseline: add app and release-status record
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ops/release-status.txt
+## main
+[exit 0]
+
+#### block 16
+$ git clone --bare . "$LAB_ROOT/remote.git"
+$ git --git-dir="$LAB_ROOT/remote.git" symbolic-ref HEAD refs/heads/main
+$ git --git-dir="$LAB_ROOT/remote.git" show-ref
+Cloning into bare repository '/home/claude/labhome/week3-gitgraph-lab2/remote.git'...
+done.
+825c7a73ef9ce1950315a825a33c4a959487ee8b refs/heads/main
+[exit 0]
+
+#### block 17
+$ git clone "$LAB_ROOT/remote.git" "$LAB_ROOT/alice"
+$ git clone "$LAB_ROOT/remote.git" "$LAB_ROOT/bob"
+$ git -C "$LAB_ROOT/alice" status --short --branch
+$ git -C "$LAB_ROOT/bob" status --short --branch
+$ git -C "$LAB_ROOT/alice" remote -v
+$ git -C "$LAB_ROOT/bob" remote -v
+Cloning into '/home/claude/labhome/week3-gitgraph-lab2/alice'...
+done.
+Cloning into '/home/claude/labhome/week3-gitgraph-lab2/bob'...
+done.
+## main...origin/main
+## main...origin/main
+origin	/home/claude/labhome/week3-gitgraph-lab2/remote.git (fetch)
+origin	/home/claude/labhome/week3-gitgraph-lab2/remote.git (push)
+origin	/home/claude/labhome/week3-gitgraph-lab2/remote.git (fetch)
+origin	/home/claude/labhome/week3-gitgraph-lab2/remote.git (push)
+[exit 0]
+
+#### block 18
+$ git --no-pager log --graph --oneline --decorate --all
+* 825c7a7 (HEAD -> main) baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 19
+$ cd "$LAB_ROOT/alice"
+$ pwd
+$ git config --local user.name "Alice Example"
+$ git config --local user.email "alice@example.invalid"
+/home/claude/labhome/week3-gitgraph-lab2/alice
+[exit 0]
+
+#### block 20
+$ printf 'release_status=api-smoke-check-recorded\n' > ops/release-status.txt
+$ git diff -- ops/release-status.txt
+diff --git a/ops/release-status.txt b/ops/release-status.txt
+index 9a141ba..7fa2d24 100644
+--- a/ops/release-status.txt
++++ b/ops/release-status.txt
+@@ -1 +1 @@
+-release_status=baseline
++release_status=api-smoke-check-recorded
+[exit 0]
+
+#### block 21
+$ git add -- ops/release-status.txt
+$ git diff --cached --check
+$ git diff --cached --stat
+ ops/release-status.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit 0]
+
+#### block 22
+$ git commit -m "ops: record API smoke-check evidence"
+$ git push origin main
+[main 74ea8aa] ops: record API smoke-check evidence
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+To /home/claude/labhome/week3-gitgraph-lab2/remote.git
+   825c7a7..74ea8aa  main -> main
+[exit 0]
+
+#### block 23
+$ git --no-pager log --graph --oneline --decorate --all
+$ git --git-dir="$LAB_ROOT/remote.git" rev-parse refs/heads/main
+$ git --git-dir="$LAB_ROOT/remote.git" log --oneline -3 refs/heads/main
+* 74ea8aa (HEAD -> main, origin/main, origin/HEAD) ops: record API smoke-check evidence
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+74ea8aa50a8e3c44b149399d54cc69d65ca10aff
+74ea8aa ops: record API smoke-check evidence
+825c7a7 baseline: add app and release-status record
+d9f57c3 Record Week 2 object-model experiment
+[exit 0]
+
+#### block 24
+$ cd "$LAB_ROOT/bob"
+$ pwd
+$ git config --local user.name "Bob Example"
+$ git config --local user.email "bob@example.invalid"
+$ cat ops/release-status.txt
+/home/claude/labhome/week3-gitgraph-lab2/bob
+release_status=baseline
+[exit 0]
+
+#### block 25
+$ printf 'release_status=frontend-smoke-check-recorded\n' > ops/release-status.txt
+$ git diff -- ops/release-status.txt
+$ git add -- ops/release-status.txt
+$ git diff --cached --check
+diff --git a/ops/release-status.txt b/ops/release-status.txt
+index 9a141ba..4f8b541 100644
+--- a/ops/release-status.txt
++++ b/ops/release-status.txt
+@@ -1 +1 @@
+-release_status=baseline
++release_status=frontend-smoke-check-recorded
+[exit 0]
+
+#### block 26
+$ git commit -m "ops: record frontend smoke-check evidence"
+$ git --no-pager log --graph --oneline --decorate --all
+[main f06759f] ops: record frontend smoke-check evidence
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+* f06759f (HEAD -> main) ops: record frontend smoke-check evidence
+* 825c7a7 (origin/main, origin/HEAD) baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 27
+$ git push origin main
+To /home/claude/labhome/week3-gitgraph-lab2/remote.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '/home/claude/labhome/week3-gitgraph-lab2/remote.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+[exit 1]
+
+#### block 28
+$ git status --short --branch
+$ git branch -vv
+$ git --no-pager log --graph --oneline --decorate --all
+## main...origin/main [ahead 1]
+* main f06759f [origin/main: ahead 1] ops: record frontend smoke-check evidence
+* f06759f (HEAD -> main) ops: record frontend smoke-check evidence
+* 825c7a7 (origin/main, origin/HEAD) baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 29
+$ git fetch origin
+From /home/claude/labhome/week3-gitgraph-lab2/remote
+   825c7a7..74ea8aa  main       -> origin/main
+[exit 0]
+
+#### block 30
+$ git status --short --branch
+$ git --no-pager log --graph --oneline --decorate --all
+$ git rev-list --left-right --count origin/main...main
+## main...origin/main [ahead 1, behind 1]
+* f06759f (HEAD -> main) ops: record frontend smoke-check evidence
+| * 74ea8aa (origin/main, origin/HEAD) ops: record API smoke-check evidence
+|/  
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+1	1
+[exit 0]
+
+#### block 31
+$ git rebase origin/main
+Rebasing (1/1)Auto-merging ops/release-status.txt
+CONFLICT (content): Merge conflict in ops/release-status.txt
+error: could not apply f06759f... ops: record frontend smoke-check evidence
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+Could not apply f06759f... ops: record frontend smoke-check evidence
+[exit 1]
+
+#### block 32
+$ git status
+$ git diff --name-only --diff-filter=U
+$ git diff --cc -- ops/release-status.txt
+$ cat ops/release-status.txt
+interactive rebase in progress; onto 74ea8aa
+Last command done (1 command done):
+   pick f06759f ops: record frontend smoke-check evidence
+No commands remaining.
+You are currently rebasing branch 'main' on '74ea8aa'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   ops/release-status.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+ops/release-status.txt
+diff --cc ops/release-status.txt
+index 7fa2d24,4f8b541..0000000
+--- a/ops/release-status.txt
++++ b/ops/release-status.txt
+@@@ -1,1 -1,1 +1,5 @@@
+++<<<<<<< HEAD
+ +release_status=api-smoke-check-recorded
+++=======
++ release_status=frontend-smoke-check-recorded
+++>>>>>>> f06759f (ops: record frontend smoke-check evidence)
+<<<<<<< HEAD
+release_status=api-smoke-check-recorded
+=======
+release_status=frontend-smoke-check-recorded
+>>>>>>> f06759f (ops: record frontend smoke-check evidence)
+[exit 0]
+
+#### block 33
+$ git show :1:ops/release-status.txt
+$ git show :2:ops/release-status.txt
+$ git show :3:ops/release-status.txt
+release_status=baseline
+release_status=api-smoke-check-recorded
+release_status=frontend-smoke-check-recorded
+[exit 0]
+
+#### block 34
+$ cat > ops/release-status.txt <<'STATUSFILE'
+$ release_status=integration-pending-verification
+$ evidence=api-smoke-check-recorded
+$ evidence=frontend-smoke-check-recorded
+$ STATUSFILE
+[exit 0]
+
+#### block 35
+$ cat ops/release-status.txt
+$ git diff --check
+$ git diff -- ops/release-status.txt
+release_status=integration-pending-verification
+evidence=api-smoke-check-recorded
+evidence=frontend-smoke-check-recorded
+diff --cc ops/release-status.txt
+index 7fa2d24,4f8b541..0000000
+--- a/ops/release-status.txt
++++ b/ops/release-status.txt
+@@@ -1,1 -1,1 +1,3 @@@
+- release_status=api-smoke-check-recorded
+ -release_status=frontend-smoke-check-recorded
+++release_status=integration-pending-verification
+++evidence=api-smoke-check-recorded
+++evidence=frontend-smoke-check-recorded
+[exit 0]
+
+#### block 36
+$ git add -- ops/release-status.txt
+$ git status
+$ git diff --cached
+$ git diff --cached --check
+$ git diff --name-only --diff-filter=U
+interactive rebase in progress; onto 74ea8aa
+Last command done (1 command done):
+   pick f06759f ops: record frontend smoke-check evidence
+No commands remaining.
+You are currently rebasing branch 'main' on '74ea8aa'.
+  (all conflicts fixed: run "git rebase --continue")
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   ops/release-status.txt
+
+diff --git a/ops/release-status.txt b/ops/release-status.txt
+index 7fa2d24..7ba115b 100644
+--- a/ops/release-status.txt
++++ b/ops/release-status.txt
+@@ -1 +1,3 @@
+-release_status=api-smoke-check-recorded
++release_status=integration-pending-verification
++evidence=api-smoke-check-recorded
++evidence=frontend-smoke-check-recorded
+[exit 0]
+
+#### block 37
+$ GIT_EDITOR=true git rebase --continue
+[detached HEAD f74fcef] ops: record frontend smoke-check evidence
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+                                                                                Successfully rebased and updated refs/heads/main.
+[exit 0]
+
+#### block 38
+$ cat ops/release-status.txt
+$ git --no-pager log --graph --oneline --decorate --all
+$ git show -s --format='commit=%H%nparents=%P%nsubject=%s' HEAD
+$ git status --short --branch
+release_status=integration-pending-verification
+evidence=api-smoke-check-recorded
+evidence=frontend-smoke-check-recorded
+* f74fcef (HEAD -> main) ops: record frontend smoke-check evidence
+* 74ea8aa (origin/main, origin/HEAD) ops: record API smoke-check evidence
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+commit=f74fcef9e2291947496620929d76f225819b79c1
+parents=74ea8aa50a8e3c44b149399d54cc69d65ca10aff
+subject=ops: record frontend smoke-check evidence
+## main...origin/main [ahead 1]
+[exit 0]
+
+#### block 39
+$ git push origin main
+To /home/claude/labhome/week3-gitgraph-lab2/remote.git
+   74ea8aa..f74fcef  main -> main
+[exit 0]
+
+#### block 40
+$ git --git-dir="$LAB_ROOT/remote.git" log --graph --oneline --decorate -5 refs/heads/main
+$ git --git-dir="$LAB_ROOT/remote.git" show refs/heads/main:ops/release-status.txt
+$ git rev-parse HEAD
+$ git --git-dir="$LAB_ROOT/remote.git" rev-parse refs/heads/main
+$ git status --short --branch
+* f74fcef (HEAD -> main) ops: record frontend smoke-check evidence
+* 74ea8aa ops: record API smoke-check evidence
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+release_status=integration-pending-verification
+evidence=api-smoke-check-recorded
+evidence=frontend-smoke-check-recorded
+f74fcef9e2291947496620929d76f225819b79c1
+f74fcef9e2291947496620929d76f225819b79c1
+## main...origin/main
+[exit 0]
+
+#### block 41
+$ pwd
+$ git rev-parse --show-toplevel
+$ git status --porcelain
+$ git symbolic-ref --short HEAD
+/home/claude/labhome/week3-gitgraph-lab2/bob
+/home/claude/labhome/week3-gitgraph-lab2/bob
+main
+[exit 0]
+
+#### block 42
+$ git switch -c recovery-demo
+$ printf 'recovery_exercise=temporary_commit\n' > ops/recovery-note.txt
+$ git add -- ops/recovery-note.txt
+$ git diff --cached --check
+$ git diff --cached --stat
+Switched to a new branch 'recovery-demo'
+ ops/recovery-note.txt | 1 +
+ 1 file changed, 1 insertion(+)
+[exit 0]
+
+#### block 43
+$ git commit -m "recovery lab: add temporary note"
+$ git show -s --format='%H %s' HEAD
+$ git status --porcelain
+[recovery-demo dc03f4a] recovery lab: add temporary note
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ops/recovery-note.txt
+dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12 recovery lab: add temporary note
+[exit 0]
+
+#### block 44
+$ git --no-pager log --graph --oneline --decorate --all
+* dc03f4a (HEAD -> recovery-demo) recovery lab: add temporary note
+* f74fcef (origin/main, origin/HEAD, main) ops: record frontend smoke-check evidence
+* 74ea8aa ops: record API smoke-check evidence
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+[exit 0]
+
+#### block 45
+$ if [ "$(git rev-parse --show-toplevel)" = "$LAB_ROOT/bob" ] &&
+$    [ "$(git symbolic-ref --short HEAD)" = "recovery-demo" ] &&
+$    [ "$(git show -s --format=%s HEAD)" = "recovery lab: add temporary note" ] &&
+$    [ -z "$(git status --porcelain)" ]; then
+$   git reset --hard HEAD~1
+$ else
+$   echo "STOP: reset requires this lab's clean Bob clone on recovery-demo at the note commit"
+$ fi
+HEAD is now at f74fcef ops: record frontend smoke-check evidence
+[exit 0]
+
+#### block 46
+$ git reflog --date=local --format='%H %gd %gs' -n 15
+f74fcef9e2291947496620929d76f225819b79c1 HEAD@{Tue Dec 8 10:28:58 2026} reset: moving to HEAD~1
+dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12 HEAD@{Tue Dec 8 10:28:58 2026} commit: recovery lab: add temporary note
+f74fcef9e2291947496620929d76f225819b79c1 HEAD@{Tue Dec 8 10:28:58 2026} checkout: moving from main to recovery-demo
+f74fcef9e2291947496620929d76f225819b79c1 HEAD@{Tue Dec 8 10:28:58 2026} rebase (finish): returning to refs/heads/main
+f74fcef9e2291947496620929d76f225819b79c1 HEAD@{Tue Dec 8 10:28:58 2026} rebase (continue): ops: record frontend smoke-check evidence
+74ea8aa50a8e3c44b149399d54cc69d65ca10aff HEAD@{Tue Dec 8 10:28:58 2026} rebase (start): checkout origin/main
+f06759f15ecd7dab86924e3244747a2954ad6092 HEAD@{Tue Dec 8 10:28:58 2026} commit: ops: record frontend smoke-check evidence
+825c7a73ef9ce1950315a825a33c4a959487ee8b HEAD@{Tue Dec 8 10:28:58 2026} clone: from /home/claude/labhome/week3-gitgraph-lab2/remote.git
+[exit 0]
+
+#### block 47
+$ RECOVER_ID=$(git reflog --format="%H %gs" | grep -m1 "recovery lab: add temporary note" | cut -d" " -f1); echo "RECOVER_ID=$RECOVER_ID (taken from reflog)"
+$ git show -s --format='%H %s' "$RECOVER_ID"
+$ git show "$RECOVER_ID:ops/recovery-note.txt"
+RECOVER_ID=dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12 (taken from reflog)
+dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12 recovery lab: add temporary note
+recovery_exercise=temporary_commit
+[exit 0]
+
+#### block 48
+$ git branch rescue/recovered-note "$RECOVER_ID"
+$ git show --stat rescue/recovered-note
+$ git show rescue/recovered-note:ops/recovery-note.txt
+commit dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12
+Author: Bob Example <bob@example.invalid>
+Date:   Tue Dec 8 10:28:58 2026 +0000
+
+    recovery lab: add temporary note
+
+ ops/recovery-note.txt | 1 +
+ 1 file changed, 1 insertion(+)
+recovery_exercise=temporary_commit
+[exit 0]
+
+#### block 49
+$ git status --porcelain
+$ git symbolic-ref --short HEAD
+recovery-demo
+[exit 0]
+
+#### block 50
+$ if [ "$(git rev-parse --show-toplevel)" = "$LAB_ROOT/bob" ] &&
+$    [ "$(git symbolic-ref --short HEAD)" = "recovery-demo" ] &&
+$    [ -z "$(git status --porcelain)" ]; then
+$   git reset --hard rescue/recovered-note
+$ else
+$   echo "STOP: restore requires this lab's clean Bob clone on recovery-demo"
+$ fi
+HEAD is now at dc03f4a recovery lab: add temporary note
+[exit 0]
+
+#### block 51
+$ git --no-pager log --graph --oneline --decorate --all
+$ git status --short --branch
+$ cat ops/recovery-note.txt
+$ git rev-parse HEAD rescue/recovered-note
+* dc03f4a (HEAD -> recovery-demo, rescue/recovered-note) recovery lab: add temporary note
+* f74fcef (origin/main, origin/HEAD, main) ops: record frontend smoke-check evidence
+* 74ea8aa ops: record API smoke-check evidence
+* 825c7a7 baseline: add app and release-status record
+* d9f57c3 Record Week 2 object-model experiment
+* dbe784e Establish full-stack starter baseline
+## recovery-demo
+recovery_exercise=temporary_commit
+dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12
+dc03f4a3b1ce5a063a2a8a3a9934d4d78e45db12
+[exit 0]

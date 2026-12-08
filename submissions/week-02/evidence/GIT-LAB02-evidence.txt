@@ -1,0 +1,358 @@
+
+#### block 1
+$ git --version
+git version 2.43.0
+[exit 0]
+
+#### block 2
+$ if [ -n "${GIT_DIR+x}${GIT_WORK_TREE+x}${GIT_COMMON_DIR+x}${GIT_INDEX_FILE+x}${GIT_OBJECT_DIRECTORY+x}${GIT_ALTERNATE_OBJECT_DIRECTORIES+x}${GIT_CONFIG_COUNT+x}${GIT_CONFIG_PARAMETERS+x}" ]; then
+$   printf 'STOP: inherited Git context settings exist; get setup support before continuing.\n'
+$ else
+$   printf 'Git context is clear.\n'
+$ fi
+Git context is clear.
+[exit 0]
+
+#### block 3
+$ cd "/home/claude/repo/starter-app"
+$ pwd
+$ ls -a
+/home/claude/repo/starter-app
+.
+..
+.gitignore
+README.md
+backend
+frontend
+[exit 0]
+
+#### block 4
+$ SOURCE_APP="$PWD"
+$ if [ -e .git ]; then
+$   echo "STOP: this source already has Git history; preserve it and select the pristine supplied starter"
+$ else
+$   echo "Source has no embedded Git metadata"
+$ fi
+Source has no embedded Git metadata
+[exit 0]
+
+#### block 5
+$ if [ -e "$HOME/week2-gitcore-app-lab" ]; then
+$   echo "STOP: destination exists; preserve it and use the resume section"
+$ else
+$   echo "Destination is available"
+$ fi
+Destination is available
+[exit 0]
+
+#### block 6
+$ mkdir "$HOME/week2-gitcore-app-lab"
+$ cp -R "$SOURCE_APP" "$HOME/week2-gitcore-app-lab/starter-app"
+[exit 0]
+
+#### block 7
+$ cd "$HOME/week2-gitcore-app-lab/starter-app"
+$ pwd
+$ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+$   echo "STOP: this destination is already inside a Git working tree"
+$ else
+$   echo "Fresh destination: ready to initialize"
+$ fi
+/home/claude/labhome/week2-gitcore-app-lab/starter-app
+Fresh destination: ready to initialize
+[exit 0]
+
+#### block 8
+$ git init --initial-branch=main
+$ git config --local user.name "Track II Student"
+$ git config --local user.email "student@example.invalid"
+Initialized empty Git repository in /home/claude/labhome/week2-gitcore-app-lab/starter-app/.git/
+[exit 0]
+
+#### block 9
+$ git rev-parse --show-toplevel
+$ git symbolic-ref HEAD
+$ git rev-parse --show-object-format
+/home/claude/labhome/week2-gitcore-app-lab/starter-app
+refs/heads/main
+sha1
+[exit 0]
+
+#### block 10
+$ printf '\n.DS_Store\n' >> .git/info/exclude
+[exit 0]
+
+#### block 11
+$ git status --short --untracked-files=all
+$ git status --short --ignored
+$ cat .gitignore
+?? .gitignore
+?? README.md
+?? backend/main.py
+?? backend/pyproject.toml
+?? frontend/index.html
+?? frontend/package.json
+?? frontend/src/App.jsx
+?? frontend/src/main.jsx
+?? frontend/src/style.css
+?? frontend/vite.config.js
+?? .gitignore
+?? README.md
+?? backend/
+?? frontend/
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Local-only configuration
+.env.local
+.env.*.local
+
+# OS/editor noise
+.DS_Store
+.vscode/
+[exit 0]
+
+#### block 12
+$ if [ -f .dockerignore ]; then cat .dockerignore; fi
+$ if [ -f compose.yaml ]; then cat compose.yaml; fi
+$ if [ -d k8s ]; then cat k8s/*.yaml; fi
+$ if [ -f .github/workflows/ci.yml ]; then cat .github/workflows/ci.yml; fi
+[exit 0]
+
+#### block 13
+$ git add -- .gitignore README.md backend frontend
+$ if [ -f .dockerignore ]; then git add -- .dockerignore; fi
+$ if [ -f compose.yaml ]; then git add -- compose.yaml; fi
+$ if [ -d k8s ]; then git add -- k8s; fi
+$ if [ -f .github/workflows/ci.yml ]; then git add -- .github/workflows/ci.yml; fi
+[exit 0]
+
+#### block 14
+$ git status --short
+$ git diff --cached --stat
+$ git diff --cached --check
+A  .gitignore
+A  README.md
+A  backend/main.py
+A  backend/pyproject.toml
+A  frontend/index.html
+A  frontend/package.json
+A  frontend/src/App.jsx
+A  frontend/src/main.jsx
+A  frontend/src/style.css
+A  frontend/vite.config.js
+ .gitignore              | 17 ++++++++++
+ README.md               | 36 +++++++++++++++++++++
+ backend/main.py         | 46 +++++++++++++++++++++++++++
+ backend/pyproject.toml  | 12 +++++++
+ frontend/index.html     | 13 ++++++++
+ frontend/package.json   | 19 +++++++++++
+ frontend/src/App.jsx    | 83 +++++++++++++++++++++++++++++++++++++++++++++++++
+ frontend/src/main.jsx   | 10 ++++++
+ frontend/src/style.css  | 30 ++++++++++++++++++
+ frontend/vite.config.js | 11 +++++++
+ 10 files changed, 277 insertions(+)
+[exit 0]
+
+#### block 15
+$ git commit -m "Establish full-stack starter baseline"
+[main (root-commit) dbe784e] Establish full-stack starter baseline
+ 10 files changed, 277 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 backend/main.py
+ create mode 100644 backend/pyproject.toml
+ create mode 100644 frontend/index.html
+ create mode 100644 frontend/package.json
+ create mode 100644 frontend/src/App.jsx
+ create mode 100644 frontend/src/main.jsx
+ create mode 100644 frontend/src/style.css
+ create mode 100644 frontend/vite.config.js
+[exit 0]
+
+#### block 16
+$ git status --short
+$ git rev-parse HEAD
+$ git cat-file -t HEAD
+$ git cat-file -p HEAD
+dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+commit
+tree e4b408cc10b0ec137777fca8817b0c64e8538656
+author Track II Student <student@example.invalid> 1796725715 +0000
+committer Track II Student <student@example.invalid> 1796725715 +0000
+
+Establish full-stack starter baseline
+[exit 0]
+
+#### block 17
+$ tree_id=$(git rev-parse 'HEAD^{tree}')
+$ printf 'Root tree ID: %s\n' "$tree_id"
+$ git cat-file -t "$tree_id"
+Root tree ID: e4b408cc10b0ec137777fca8817b0c64e8538656
+tree
+[exit 0]
+
+#### block 18
+$ git cat-file -p "$tree_id"
+$ git ls-tree HEAD
+100644 blob c38cca6c2085e44a9ad5413c3a5a904020079aaa	.gitignore
+100644 blob c3078e8b3f5b093cf15e79e11e6793f82450dea5	README.md
+040000 tree ba9aed0c6b46010a0f0507dade6d5d1c71d4f6dc	backend
+040000 tree 3faaca23315388da825db189d76f03b2cac5cb16	frontend
+100644 blob c38cca6c2085e44a9ad5413c3a5a904020079aaa	.gitignore
+100644 blob c3078e8b3f5b093cf15e79e11e6793f82450dea5	README.md
+040000 tree ba9aed0c6b46010a0f0507dade6d5d1c71d4f6dc	backend
+040000 tree 3faaca23315388da825db189d76f03b2cac5cb16	frontend
+[exit 0]
+
+#### block 19
+$ git ls-tree HEAD:frontend
+$ app_blob=$(git rev-parse HEAD:frontend/src/App.jsx)
+$ printf 'App.jsx blob: %s\n' "$app_blob"
+$ git cat-file -t "$app_blob"
+100644 blob 50700947c6dec1d764e3fecc21e7e244d9db31ee	index.html
+100644 blob 38e4288ed435599878381ba7311f1d71dd69ed28	package.json
+040000 tree 18f5cee385a00d403dd6408d394e5e14869f5d63	src
+100644 blob 4ad2af730f5cfcb87b50432e3262aa005e19f25c	vite.config.js
+App.jsx blob: 677f1fca4d3fa7e93d68a659e0d5825b2ab1b0a2
+blob
+[exit 0]
+
+#### block 20
+$ git symbolic-ref HEAD
+$ git rev-parse HEAD
+$ git rev-parse refs/heads/main
+$ git show-ref --heads
+refs/heads/main
+dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+dbe784e37e225b96bb6949f75867e4b7f8e7f36a refs/heads/main
+[exit 0]
+
+#### block 21
+$ before=$(git rev-parse HEAD)
+$ printf 'Commit before editing: %s\n' "$before"
+Commit before editing: dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+[exit 0]
+
+#### block 22
+$ printf '\nWeek 2 object-model experiment completed.\n' >> README.md
+[exit 0]
+
+#### block 23
+$ git status --short
+$ git diff -- README.md
+ M README.md
+diff --git a/README.md b/README.md
+index c3078e8..64be2cf 100644
+--- a/README.md
++++ b/README.md
+@@ -34,3 +34,5 @@ The first-time commands are for this unlocked draft. If an approved locked cours
+ - API status: `http://127.0.0.1:8000/api/status`
+ - API health: `http://127.0.0.1:8000/health`
+ - FastAPI interactive docs: `http://127.0.0.1:8000/docs`
++
++Week 2 object-model experiment completed.
+[exit 0]
+
+#### block 24
+$ if [ "$(git rev-parse HEAD)" = "$before" ]; then
+$   echo "PASS: HEAD commit is unchanged"
+$ else
+$   echo "STOP: HEAD changed; inspect the history before continuing"
+$ fi
+$ if [ "$(git rev-parse refs/heads/main)" = "$before" ]; then
+$   echo "PASS: main ref is unchanged"
+$ else
+$   echo "STOP: main changed; inspect the history before continuing"
+$ fi
+PASS: HEAD commit is unchanged
+PASS: main ref is unchanged
+[exit 0]
+
+#### block 25
+$ git add -- README.md
+$ git diff --cached -- README.md
+$ git diff --cached --check
+diff --git a/README.md b/README.md
+index c3078e8..64be2cf 100644
+--- a/README.md
++++ b/README.md
+@@ -34,3 +34,5 @@ The first-time commands are for this unlocked draft. If an approved locked cours
+ - API status: `http://127.0.0.1:8000/api/status`
+ - API health: `http://127.0.0.1:8000/health`
+ - FastAPI interactive docs: `http://127.0.0.1:8000/docs`
++
++Week 2 object-model experiment completed.
+[exit 0]
+
+#### block 26
+$ git commit -m "Record Week 2 object-model experiment"
+[main d9f57c3] Record Week 2 object-model experiment
+ 1 file changed, 2 insertions(+)
+[exit 0]
+
+#### block 27
+$ after=$(git rev-parse HEAD)
+$ parent=$(git rev-parse 'HEAD^')
+$ printf 'Before: %s\nAfter:  %s\nParent: %s\n' "$before" "$after" "$parent"
+$ if [ "$after" != "$before" ] && [ "$parent" = "$before" ]; then
+$   echo "PASS: the new commit differs and points to the baseline parent"
+$ else
+$   echo "STOP: unexpected commit relationship"
+$ fi
+Before: dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+After:  d9f57c3ae37d9ccc4476b47170cf7478fa1b9a13
+Parent: dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+PASS: the new commit differs and points to the baseline parent
+[exit 0]
+
+#### block 28
+$ git cat-file -p HEAD
+$ git diff 'HEAD^' HEAD -- README.md
+$ git status --short
+tree 287fdf6ec51f1ddeb256d65b728c969a60f3efbe
+parent dbe784e37e225b96bb6949f75867e4b7f8e7f36a
+author Track II Student <student@example.invalid> 1796725715 +0000
+committer Track II Student <student@example.invalid> 1796725715 +0000
+
+Record Week 2 object-model experiment
+diff --git a/README.md b/README.md
+index c3078e8..64be2cf 100644
+--- a/README.md
++++ b/README.md
+@@ -34,3 +34,5 @@ The first-time commands are for this unlocked draft. If an approved locked cours
+ - API status: `http://127.0.0.1:8000/api/status`
+ - API health: `http://127.0.0.1:8000/health`
+ - FastAPI interactive docs: `http://127.0.0.1:8000/docs`
++
++Week 2 object-model experiment completed.
+[exit 0]
+
+#### extra: structural sharing check (unchanged subtrees reuse the same object IDs)
+$ git ls-tree HEAD^
+100644 blob c38cca6c2085e44a9ad5413c3a5a904020079aaa	.gitignore
+100644 blob c3078e8b3f5b093cf15e79e11e6793f82450dea5	README.md
+040000 tree ba9aed0c6b46010a0f0507dade6d5d1c71d4f6dc	backend
+040000 tree 3faaca23315388da825db189d76f03b2cac5cb16	frontend
+$ git ls-tree HEAD
+100644 blob c38cca6c2085e44a9ad5413c3a5a904020079aaa	.gitignore
+100644 blob 64be2cfa4f15a2e17499d4d9d1ca2490be858ef8	README.md
+040000 tree ba9aed0c6b46010a0f0507dade6d5d1c71d4f6dc	backend
+040000 tree 3faaca23315388da825db189d76f03b2cac5cb16	frontend
+$ git count-objects -v
+count: 18
+size: 72
+in-pack: 0
+packs: 0
+size-pack: 0
+prune-packable: 0
+garbage: 0
+size-garbage: 0
